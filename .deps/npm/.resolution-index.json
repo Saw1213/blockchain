@@ -1,0 +1,50 @@
+{
+  "contracts/HelloWorld.sol": {
+    "__sources__": {
+      "contracts/HelloWorld.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity >=0.6.12 <0.9.0;\n\ncontract HelloWorld {\n  /**\n   * @dev Prints Hello World string\n   */\n  function print() public pure returns (string memory) {\n    return \"Hello World!\";\n  }\n}\n",
+        "file": "contracts/HelloWorld.sol"
+      }
+    }
+  },
+  "contracts/SimpleStorage.sol": {
+    "__sources__": {
+      "contracts/SimpleStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\ncontract SimpleStorage {\r\n    uint storedData;\r\n\r\n    function set(uint x) public { storedData = x; }\r\n\r\n    function get() public view returns (uint) { return storedData; }\r\n\r\n    function increment(uint n) public { storedData = storedData + n; }\r\n\r\n    function decrement(uint n) public { storedData = storedData - n; }\r\n}",
+        "file": "contracts/SimpleStorage.sol"
+      }
+    }
+  },
+  "contracts/Inheritance_01.sol": {
+    "__sources__": {
+      "contracts/Inheritance_01.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\ncontract Parent{\r\n    uint internal sum;\r\n    address public owner;\r\n\r\n    constructor() {\r\n        owner = msg.sender;\r\n    }\r\n\r\n    function setValue() external {\r\n        uint A = 10;\r\n        uint B =20;\r\n        sum = A + B;\r\n    }\r\n\r\n}\r\n\r\ncontract Child is Parent {\r\n    function getValue() public view returns(uint) {\r\n        return sum;\r\n    }\r\n\r\n    function getOwner() public view returns(address) {\r\n        return owner;\r\n    }\r\n}",
+        "file": "contracts/Inheritance_01.sol"
+      }
+    }
+  },
+  "contracts/Lab5.sol": {
+    "__sources__": {
+      "contracts/Lab5.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\ncontract Exercise2{\r\n    string public constant stringValue = \"BMIS2003BAD\";\r\n    bool public myBool = true;\r\n    int public myInt = -1;\r\n    uint public myUint = 1;\r\n    uint8 public mYUint8 = 20;\r\n    uint256 public myUint256 = 99999;\r\n}",
+        "file": "contracts/Lab5.sol"
+      }
+    }
+  },
+  "contracts/myContractModifier1.sol": {
+    "__sources__": {
+      "contracts/myContractModifier1.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\ncontract MyContractModifier1{\r\n    uint256 public peopleCount = 0;\r\n    mapping (uint => Person) public people;\r\n\r\n    struct Person {\r\n        uint _id;\r\n        string _firstName;\r\n        string _lastName;\r\n    }\r\n\r\n    function addPerson(string memory _fName, string memory _lName) public {\r\n        people[peopleCount] = Person(peopleCount, _fName, _lName);\r\n        increamentCount();\r\n    }\r\n\r\n    //internal function\r\n    function increamentCount () internal {\r\n        peopleCount += 1;\r\n    }\r\n}",
+        "file": "contracts/myContractModifier1.sol"
+      }
+    }
+  },
+  "contracts/Bidder.sol": {
+    "__sources__": {
+      "contracts/Bidder.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.19;\r\n\r\ncontract Bidder{\r\n    string name;\r\n    uint bidAmount;\r\n    bool eligible;\r\n    uint minBid;\r\n\r\n    function setName(string memory _name) public{\r\n        name = _name;\r\n    }\r\n\r\n    function setBidAmount(uint _bidAmount) public{\r\n        bidAmount = _bidAmount;\r\n    }\r\n\r\n    function determineEligibility(bool _eligible) public{\r\n        eligible = _eligible;\r\n    }\r\n\r\n}",
+        "file": "contracts/Bidder.sol"
+      }
+    }
+  }
+}
